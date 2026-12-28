@@ -4,9 +4,9 @@
 
 Bot Discord avançado com **Inteligência Artificial**, **Sistema de Áudio em Tempo Real**, **Gamificação** e **Dashboard Web**.
 
-[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Python](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/downloads/)
 [![Discord.py](https://img.shields.io/badge/discord.py-2.3+-blue.svg)](https://github.com/Rapptz/discord.py)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-Propriet%C3%A1ria-lightgrey.svg)](LICENSE)
 
 </div>
 
@@ -73,7 +73,7 @@ Bot Discord avançado com **Inteligência Artificial**, **Sistema de Áudio em T
 │                                  │
 │  ┌─────────┐  ┌─────────────┐  │
 │  │  Cogs   │  │  Database   │  │
-│  │ (9 mods)│  │  (SQLite)   │  │
+│  │ (11 mods)│  │  (SQLite)   │  │
 │  └─────────┘  └─────────────┘  │
 └────────┬─────────────────────────┘
          │
@@ -119,7 +119,7 @@ Microfone (Windows)
 
 ### Software Necessário
 
-1. **Python 3.8+**
+1. **Python 3.11** (a versão usada no Dockerfile)
    - Download: https://www.python.org/downloads/
    - ⚠️ Marque "Add Python to PATH" durante instalação
 
@@ -174,6 +174,7 @@ source venv/bin/activate
 ### 3. Instale Dependências
 ```bash
 pip install -r requirements.txt
+pip install psutil   # usado por cogs/monitoring.py e ainda fora do requirements.txt
 ```
 
 ### 4. Configure o Ambiente
@@ -355,6 +356,7 @@ http://localhost:8501
 ```
 clutch-discord-bot/
 │
+├── start.py                # Launcher unificado
 ├── main.py                 # Ponto de entrada do bot
 ├── dashboard.py            # Interface web (Streamlit)
 ├── receptor.py             # Receptor de áudio UDP→Speakers
@@ -366,8 +368,10 @@ clutch-discord-bot/
 │   ├── cerebro.py         # Chat IA + Personas
 │   ├── geral.py           # Comandos utilitários
 │   ├── iconico.py         # RPG, Vibe, Shipp (IA divertida)
+│   ├── monitoring.py      # Monitoramento do bot
 │   ├── musica.py          # YouTube player
 │   ├── porteiro.py        # Sistema de boas-vindas
+│   ├── presence_bridge.py # Ponte de presença
 │   ├── social.py          # XP, Níveis, Perfis
 │   └── vigia.py           # Logs de moderação
 │
@@ -445,7 +449,7 @@ Contribuições são bem-vindas! Para contribuir:
 
 ## 📝 Licença
 
-Este projeto está sob a licença. Veja o arquivo `LICENSE` para mais detalhes.
+Código proprietário, publicado só para portfólio e demonstração. Consulte o arquivo [LICENSE](LICENSE).
 
 ---
 
@@ -472,6 +476,6 @@ Este projeto está sob a licença. Veja o arquivo `LICENSE` para mais detalhes.
 
 Desenvolvido com ❤️ por alessandrolsdev
 
-[⬆ Voltar ao topo](#-clutch-discord-bot-v25)
+[⬆ Voltar ao topo](#-clutch-discord-bot-v30)
 
 </div>
